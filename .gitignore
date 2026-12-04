@@ -14,7 +14,9 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
+# Compiled Vite assets are committed, not ignored: Hostinger's Git deployment
+# runs no build step and serves exactly what the repository contains.
+# /public/build
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage

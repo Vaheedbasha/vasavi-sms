@@ -1,0 +1,26 @@
+# Laravel serves the application from public/.
+#
+# Hostinger Web and Cloud hosting pin the document root to public_html and do
+# not allow it to be changed, and its Git deployment clones the repository into
+# that same folder. Requests therefore arrive at the project root, where there
+# is no index file, and the server answers "403 Forbidden". Forward every
+# request into public/, whose own .htaccess then routes it to index.php.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Do not loop once the request is already inside public/.
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>
+
+# The project root is web-reachable on this kind of host, so deny the files that
+# must never be served even if the rewrite above is unavailable. The rewrite
+# also keeps these paths inside public/, where they do not exist.
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(composer\.(json|lock)|artisan|package(-lock)?\.json|phpunit\.xml|vite\.config\.js)$">
+    Require all denied
+</FilesMatch>
